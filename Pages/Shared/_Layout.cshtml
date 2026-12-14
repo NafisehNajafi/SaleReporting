@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - Sales Reporting Portal</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+<header>
+    <nav>
+        <a class="brand" asp-page="/Index">Sales Reporting Portal</a>
+        <a asp-page="/Products/Index">Products</a>
+        <a asp-page="/Customers/Index">Customers</a>
+        <a asp-page="/Orders/Index">Orders</a>
+        <a asp-page="/Reports/Index">Reports</a>
+    </nav>
+</header>
+<main>@RenderBody()</main>
+<footer>Built with ASP.NET Core, C# and SQL Server by Nafiseh Najafi</footer>
+</body>
+</html>

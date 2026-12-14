@@ -1,0 +1,14 @@
+body{font-family:system-ui,Segoe UI,Arial,sans-serif;margin:0;color:#1c2733;background:#f6f8fa}
+header{background:#1f4e79;padding:14px 24px}nav a{color:#fff;text-decoration:none;margin-right:18px}
+nav a.brand{font-weight:700;font-size:18px;margin-right:32px}
+main{max-width:1000px;margin:28px auto;padding:0 20px}
+footer{text-align:center;color:#6b7a89;padding:24px;font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px}
+.card{background:#fff;border-radius:10px;padding:18px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.card .value{font-size:28px;font-weight:700;color:#1f4e79}
+table{width:100%;border-collapse:collapse;background:#fff}
+th,td{padding:10px;border-bottom:1px solid #e3e9ef;text-align:left}
+th{background:#eaf1f8}
+.btn{display:inline-block;background:#1f4e79;color:#fff;padding:8px 16px;border:0;border-radius:6px;text-decoration:none;cursor:pointer}
+input,select{display:block;width:100%;max-width:420px;padding:9px;margin:6px 0 14px;border:1px solid #c4d0db;border-radius:6px}
+.error{color:#b00020}.low{color:#b00020;font-weight:700}

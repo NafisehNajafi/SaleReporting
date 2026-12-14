@@ -1,0 +1,13 @@
+@page
+@model IndexModel
+@{ ViewData["Title"] = "Dashboard"; }
+<h1>Dashboard</h1>
+<div class="cards">
+    <div class="card"><div>Products</div><div class="value">@Model.Summary.ProductCount</div></div>
+    <div class="card"><div>Customers</div><div class="value">@Model.Summary.CustomerCount</div></div>
+    <div class="card"><div>Orders</div><div class="value">@Model.Summary.OrderCount</div></div>
+    <div class="card"><div>Total revenue</div><div class="value">£@Model.Summary.TotalRevenue.ToString("N2")</div></div>
+    <div class="card"><div>Low-stock products</div><div class="value">@Model.Summary.LowStockCount</div></div>
+</div>
+<p><a class="btn" asp-page="/Orders/Create">New order</a>
+   <a class="btn" asp-page="/Reports/Index">View reports</a></p>

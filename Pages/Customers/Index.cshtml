@@ -1,0 +1,18 @@
+@page
+@model SalesReportingPortal.Pages.Customers.IndexModel
+@{ ViewData["Title"] = "Customers"; }
+<h1>Customers</h1>
+<table>
+<tr><th>Name</th><th>Email</th><th>Phone</th></tr>
+@foreach (var c in Model.Customers)
+{
+    <tr><td>@c.Name</td><td>@c.Email</td><td>@c.Phone</td></tr>
+}
+</table>
+<h2>Add customer</h2>
+<form method="post">
+    <label>Name <input asp-for="NewCustomer.Name" required /></label>
+    <label>Email <input asp-for="NewCustomer.Email" type="email" required /></label>
+    <label>Phone <input asp-for="NewCustomer.Phone" /></label>
+    <button class="btn" type="submit">Add customer</button>
+</form>

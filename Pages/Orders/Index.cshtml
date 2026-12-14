@@ -1,0 +1,15 @@
+@page
+@model SalesReportingPortal.Pages.Orders.IndexModel
+@{ ViewData["Title"] = "Orders"; }
+<h1>Orders</h1>
+<p><a class="btn" asp-page="/Orders/Create">New order</a></p>
+<table>
+<tr><th>#</th><th>Date</th><th>Customer</th><th>Items</th><th>Status</th><th>Total</th></tr>
+@foreach (var o in Model.Orders)
+{
+    <tr><td>@o.Id</td><td>@o.CreatedAt.ToString("yyyy-MM-dd HH:mm")</td>
+        <td>@o.Customer?.Name</td>
+        <td>@string.Join(", ", o.Items.Select(i => $"{i.Product?.Name} × {i.Quantity}"))</td>
+        <td>@o.Status</td><td>£@o.Total.ToString("N2")</td></tr>
+}
+</table>

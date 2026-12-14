@@ -1,0 +1,11 @@
+@page
+@model SalesReportingPortal.Pages.Orders.CreateModel
+@{ ViewData["Title"] = "New order"; }
+<h1>New order</h1>
+@if (Model.Error != null) { <p class="error">@Model.Error</p> }
+<form method="post">
+    <label>Customer <select asp-for="CustomerId" asp-items="Model.Customers"></select></label>
+    <label>Product <select asp-for="ProductId" asp-items="Model.Products"></select></label>
+    <label>Quantity <input asp-for="Quantity" type="number" min="1" required /></label>
+    <button class="btn" type="submit">Create order</button>
+</form>

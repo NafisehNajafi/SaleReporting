@@ -1,0 +1,21 @@
+@page
+@model SalesReportingPortal.Pages.Products.IndexModel
+@{ ViewData["Title"] = "Products"; }
+<h1>Products</h1>
+<table>
+<tr><th>SKU</th><th>Name</th><th>Price</th><th>Stock</th></tr>
+@foreach (var p in Model.Products)
+{
+    <tr><td>@p.Sku</td><td>@p.Name</td><td>£@p.Price.ToString("N2")</td>
+        <td class="@(p.StockQuantity <= 10 ? "low" : "")">@p.StockQuantity</td></tr>
+}
+</table>
+<h2>Add product</h2>
+@if (Model.Error != null) { <p class="error">@Model.Error</p> }
+<form method="post">
+    <label>SKU <input asp-for="NewProduct.Sku" required /></label>
+    <label>Name <input asp-for="NewProduct.Name" required /></label>
+    <label>Price <input asp-for="NewProduct.Price" type="number" step="0.01" min="0" required /></label>
+    <label>Stock quantity <input asp-for="NewProduct.StockQuantity" type="number" min="0" required /></label>
+    <button class="btn" type="submit">Add product</button>
+</form>

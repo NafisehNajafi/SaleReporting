@@ -1,0 +1,20 @@
+@page
+@model SalesReportingPortal.Pages.Reports.IndexModel
+@{ ViewData["Title"] = "Reports"; }
+<h1>Reports</h1>
+<h2>Sales by product</h2>
+<table>
+<tr><th>SKU</th><th>Product</th><th>Units sold</th><th>Revenue</th></tr>
+@foreach (var s in Model.Sales)
+{
+    <tr><td>@s.Sku</td><td>@s.Name</td><td>@s.UnitsSold</td><td>£@s.Revenue.ToString("N2")</td></tr>
+}
+</table>
+<h2>Low stock (10 or fewer)</h2>
+<table>
+<tr><th>SKU</th><th>Product</th><th>Stock</th></tr>
+@foreach (var p in Model.LowStock)
+{
+    <tr><td>@p.Sku</td><td>@p.Name</td><td class="low">@p.StockQuantity</td></tr>
+}
+</table>
